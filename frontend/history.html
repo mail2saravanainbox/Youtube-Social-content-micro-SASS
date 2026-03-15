@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>History — TubeContent</title>
+  <link rel="stylesheet" href="/static/css/styles.css" />
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="/dashboard" class="nav-logo">TubeContent <span class="logo-dot">▶</span></a>
+      <div class="nav-links-app">
+        <a href="/dashboard">Generate</a>
+        <a href="/history">History</a>
+      </div>
+      <div class="nav-right">
+        <button id="logout-btn" class="btn-ghost">Logout</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="main-container">
+    <h2 class="page-heading">Generation History</h2>
+    <div id="history-list"></div>
+    <div id="pagination" class="pagination"></div>
+  </main>
+
+  <script src="/static/js/api.js"></script>
+  <script src="/static/js/history.js"></script>
+</body>
+</html>

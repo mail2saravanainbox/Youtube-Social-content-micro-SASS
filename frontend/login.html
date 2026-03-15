@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login — TubeContent</title>
+  <link rel="stylesheet" href="/static/css/styles.css" />
+  <link rel="stylesheet" href="/static/css/login.css" />
+</head>
+<body class="login-split-page">
+
+  <div class="login-split">
+
+    <!-- LEFT PANEL -->
+    <div class="login-panel">
+      <div class="login-panel-inner">
+
+        <!-- Logo -->
+        <a href="/" class="login-logo">TubeContent <span class="logo-dot">▶</span></a>
+
+        <!-- Heading -->
+        <div class="login-heading">
+          <h1>Welcome back</h1>
+          <p>Turn YouTube videos into viral social posts.</p>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs">
+          <button id="tab-login" class="tab active">Login</button>
+          <button id="tab-register" class="tab">Sign Up</button>
+        </div>
+
+        <p id="error-msg" class="error-msg"></p>
+
+        <!-- Login Form -->
+        <form id="form-login">
+          <div class="field">
+            <label for="login-email">Email</label>
+            <input id="login-email" type="email" required autocomplete="email" placeholder="you@example.com" />
+          </div>
+          <div class="field">
+            <label for="login-password">Password</label>
+            <input id="login-password" type="password" required autocomplete="current-password" placeholder="••••••••" />
+          </div>
+          <button type="submit" class="btn-primary btn-full">Login</button>
+          <p class="switch-link">
+            No account?
+            <button type="button" class="link-btn" onclick="document.getElementById('tab-register').click()">Sign up free →</button>
+          </p>
+        </form>
+
+        <!-- Register Form -->
+        <form id="form-register" class="hidden">
+          <div class="field-row">
+            <div class="field">
+              <label for="reg-firstname">First Name</label>
+              <input id="reg-firstname" type="text" required placeholder="John" />
+            </div>
+            <div class="field">
+              <label for="reg-lastname">Last Name</label>
+              <input id="reg-lastname" type="text" required placeholder="Doe" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="reg-email">Email</label>
+            <input id="reg-email" type="email" required autocomplete="email" placeholder="you@example.com" />
+          </div>
+          <div class="field">
+            <label for="reg-mobile">Mobile Number</label>
+            <input id="reg-mobile" type="tel" required placeholder="+1 234 567 8900" />
+          </div>
+          <div class="field">
+            <label for="reg-address">Address</label>
+            <input id="reg-address" type="text" required placeholder="123 Main St" />
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="reg-city">City</label>
+              <input id="reg-city" type="text" required placeholder="New York" />
+            </div>
+            <div class="field">
+              <label for="reg-zip">Zip Code</label>
+              <input id="reg-zip" type="text" required placeholder="10001" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="reg-password">Password <small>(min 8 chars)</small></label>
+            <input id="reg-password" type="password" required minlength="8" autocomplete="new-password" placeholder="••••••••" />
+          </div>
+          <button type="submit" class="btn-primary btn-full">Create Free Account</button>
+          <p class="switch-link">
+            Already have an account?
+            <button type="button" class="link-btn" onclick="document.getElementById('tab-login').click()">Login →</button>
+          </p>
+        </form>
+
+        <a href="/" class="back-link">← Back to Home</a>
+      </div>
+    </div>
+
+    <!-- RIGHT PANEL — Visual -->
+    <div class="login-image-panel">
+      <div class="login-image-overlay">
+        <div class="login-visual-content">
+          <div class="login-visual-cards">
+            <div class="visual-card vc-twitter">
+              <span class="vc-label">𝕏 Twitter</span>
+              <p>🚀 Just discovered why 90% of YouTube creators stall at 1K subs — and it's not what you think. Thread 👇 #ContentStrategy #YouTube</p>
+            </div>
+            <div class="visual-card vc-linkedin">
+              <span class="vc-label">in LinkedIn</span>
+              <p>After analysing 500+ YouTube channels, I found the one thing that separates creators who scale from those who plateau...</p>
+            </div>
+            <div class="visual-card vc-instagram">
+              <span class="vc-label">◉ Instagram</span>
+              <p>The YouTube growth secret nobody talks about ✨🎬 #YouTubeGrowth #ContentCreator #SocialMedia</p>
+            </div>
+          </div>
+          <div class="login-image-quote">
+            <p>"One YouTube video.<br/>A full week of social content."</p>
+            <span>Powered by Claude AI</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="/static/js/api.js"></script>
+  <script src="/static/js/auth.js"></script>
+</body>
+</html>

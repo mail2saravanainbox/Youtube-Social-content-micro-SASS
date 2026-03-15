@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — TubeContent</title>
+  <link rel="stylesheet" href="/static/css/styles.css" />
+  <link rel="stylesheet" href="/static/css/dashboard-v2.css" />
+</head>
+<body class="app-body">
+
+  <!-- Mobile menu button -->
+  <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Open menu">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+    </svg>
+  </button>
+
+  <!-- ═══ SIDEBAR ═══ -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="sidebar-logo-icon">▶</div>
+      <span class="sidebar-logo-text">TubeContent</span>
+    </div>
+
+    <nav class="sidebar-nav">
+      <span class="sidebar-nav-label">Workspace</span>
+      <a href="/dashboard" class="sidebar-nav-item active">
+        <span class="sidebar-nav-icon">⚡</span>Generate
+      </a>
+      <a href="/history" class="sidebar-nav-item">
+        <span class="sidebar-nav-icon">📋</span>History
+      </a>
+      <span class="sidebar-nav-label" style="margin-top:1rem">Account</span>
+      <a href="/" class="sidebar-nav-item">
+        <span class="sidebar-nav-icon">🏠</span>Home
+      </a>
+    </nav>
+
+    <div class="sidebar-upgrade" id="sidebar-upgrade-block">
+      <div class="sidebar-upgrade-label">Free Plan</div>
+      <p class="sidebar-upgrade-text">Unlock unlimited generations with Pro</p>
+      <a href="/#pricing" class="btn-upgrade-sidebar">Upgrade to Pro ✦</a>
+    </div>
+
+    <div class="sidebar-user">
+      <div class="sidebar-avatar" id="sidebar-avatar">U</div>
+      <div class="sidebar-user-info">
+        <span class="sidebar-user-email" id="user-email"></span>
+        <span id="credits-badge" class="badge badge-free">— credits</span>
+      </div>
+      <button id="logout-btn" class="sidebar-logout-btn" title="Logout">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+          <polyline points="16 17 21 12 16 7"/>
+          <line x1="21" y1="12" x2="9" y2="12"/>
+        </svg>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ═══ MAIN PANEL ═══ -->
+  <main class="main-panel">
+
+    <!-- 1. WELCOME BANNER -->
+    <div class="welcome-banner">
+      <div class="welcome-banner-content">
+        <div>
+          <h1 class="welcome-heading">Welcome back, <span id="welcome-name">Creator</span> 👋</h1>
+          <p class="welcome-sub">Turn any YouTube video into a full week of social media content.</p>
+        </div>
+        <div id="credits-warning" class="credits-warning-inline hidden">
+          ⚠️ 1 credit left — <a href="/#pricing">Upgrade to Pro</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. STATS ROW -->
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-icon stat-icon-purple">⚡</div>
+        <div>
+          <div class="stat-value" id="stat-credits">—</div>
+          <div class="stat-label">Credits Remaining</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon stat-icon-blue">📅</div>
+        <div>
+          <div class="stat-value" id="stat-today">0</div>
+          <div class="stat-label">Generated Today</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon stat-icon-green">🌐</div>
+        <div>
+          <div class="stat-value">4</div>
+          <div class="stat-label">Platforms Supported</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. GENERATE FORM -->
+    <section class="generate-section">
+      <div class="section-header">
+        <h2 class="section-title">Generate Content</h2>
+        <p class="section-desc">Paste a YouTube URL or describe a topic — AI does the rest.</p>
+      </div>
+
+      <form id="generate-form">
+        <!-- Input type visual toggle -->
+        <div class="input-type-toggle">
+          <button type="button" class="toggle-tab active" data-value="url">
+            <span>🔗</span> YouTube URL
+          </button>
+          <button type="button" class="toggle-tab" data-value="topic">
+            <span>💡</span> Topic / Description
+          </button>
+          <!-- Hidden radios for JS compatibility -->
+          <input type="radio" name="input_type" value="url" checked style="display:none" />
+          <input type="radio" name="input_type" value="topic" style="display:none" />
+        </div>
+
+        <!-- URL/Topic input -->
+        <div class="url-input-wrapper">
+          <div class="url-input-icon">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+          </div>
+          <input
+            id="input-value"
+            type="text"
+            class="url-input"
+            placeholder="https://youtube.com/watch?v=..."
+            autocomplete="off"
+            required
+          />
+        </div>
+
+        <!-- Platform cards -->
+        <div class="platforms-select-row">
+          <span class="platforms-select-label">Generate for:</span>
+          <div class="platform-toggles">
+            <label class="platform-toggle platform-toggle-twitter active">
+              <input type="checkbox" value="twitter" checked />
+              <span class="ptoggle-icon">𝕏</span>
+              <span class="ptoggle-name">Twitter</span>
+              <span class="ptoggle-check">✓</span>
+            </label>
+            <label class="platform-toggle platform-toggle-linkedin active">
+              <input type="checkbox" value="linkedin" checked />
+              <span class="ptoggle-icon">in</span>
+              <span class="ptoggle-name">LinkedIn</span>
+              <span class="ptoggle-check">✓</span>
+            </label>
+            <label class="platform-toggle platform-toggle-instagram active">
+              <input type="checkbox" value="instagram" checked />
+              <span class="ptoggle-icon">◉</span>
+              <span class="ptoggle-name">Instagram</span>
+              <span class="ptoggle-check">✓</span>
+            </label>
+            <label class="platform-toggle platform-toggle-blog active">
+              <input type="checkbox" value="blog" checked />
+              <span class="ptoggle-icon">✍</span>
+              <span class="ptoggle-name">Newsletter</span>
+              <span class="ptoggle-check">✓</span>
+            </label>
+          </div>
+        </div>
+
+        <p id="generate-error" class="error-msg hidden"></p>
+
+        <div class="generate-form-footer">
+          <button id="generate-btn" type="submit" class="btn-generate">
+            <span class="btn-generate-icon">✦</span>
+            Generate Content
+          </button>
+          <span class="generate-hint">Uses 1 credit · ~10 seconds</span>
+        </div>
+      </form>
+
+      <div id="spinner" class="spinner-row hidden">
+        <div class="spinner-ring"></div>
+        <div>
+          <span class="spinner-headline">Generating with Claude AI...</span>
+          <span class="spinner-sub">Crafting posts for all 4 platforms</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. RESULTS -->
+    <section id="result-section" class="results-section hidden">
+      <div class="section-header" style="margin: 1.5rem 0 1rem">
+        <h2 class="section-title">Your Generated Content</h2>
+        <p class="section-desc">Click Copy on any card to copy to clipboard</p>
+      </div>
+
+      <div class="results-grid">
+        <div class="result-card result-card-twitter">
+          <div class="result-card-top">
+            <div class="result-platform-badge platform-twitter">𝕏 Twitter / X</div>
+            <button class="copy-btn" data-target="out-twitter">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2"/>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+              </svg>
+              Copy
+            </button>
+          </div>
+          <pre id="out-twitter" class="result-text"></pre>
+          <div class="result-card-glow result-glow-twitter"></div>
+        </div>
+
+        <div class="result-card result-card-linkedin">
+          <div class="result-card-top">
+            <div class="result-platform-badge platform-linkedin">in LinkedIn</div>
+            <button class="copy-btn" data-target="out-linkedin">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2"/>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+              </svg>
+              Copy
+            </button>
+          </div>
+          <pre id="out-linkedin" class="result-text"></pre>
+          <div class="result-card-glow result-glow-linkedin"></div>
+        </div>
+
+        <div class="result-card result-card-instagram">
+          <div class="result-card-top">
+            <div class="result-platform-badge platform-instagram">◉ Instagram</div>
+            <button class="copy-btn" data-target="out-instagram">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2"/>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+              </svg>
+              Copy
+            </button>
+          </div>
+          <pre id="out-instagram" class="result-text"></pre>
+          <div class="result-card-glow result-glow-instagram"></div>
+        </div>
+
+        <div class="result-card result-card-blog">
+          <div class="result-card-top">
+            <div class="result-platform-badge platform-blog">✍ Newsletter</div>
+            <button class="copy-btn" data-target="out-description">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2"/>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+              </svg>
+              Copy
+            </button>
+          </div>
+          <pre id="out-description" class="result-text"></pre>
+          <div class="result-card-glow result-glow-blog"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="/static/js/api.js"></script>
+  <script src="/static/js/dashboard.js"></script>
+  <script>
+    // Input type tab toggle
+    document.querySelectorAll('.toggle-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.toggle-tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        const val = tab.dataset.value;
+        document.querySelector(`input[name="input_type"][value="${val}"]`).checked = true;
+        document.getElementById('input-value').placeholder =
+          val === 'url' ? 'https://youtube.com/watch?v=...' : 'e.g. Python tips for beginners';
+      });
+    });
+
+    // Platform toggle visual
+    document.querySelectorAll('.platform-toggle').forEach(label => {
+      label.querySelector('input').addEventListener('change', e => {
+        label.classList.toggle('active', e.target.checked);
+      });
+    });
+
+    // Set welcome name + avatar from email
+    const emailEl = document.getElementById('user-email');
+    const observer = new MutationObserver(() => {
+      const email = emailEl.textContent.trim();
+      if (!email) return;
+      const name = email.split('@')[0];
+      document.getElementById('welcome-name').textContent =
+        name.charAt(0).toUpperCase() + name.slice(1);
+      document.getElementById('sidebar-avatar').textContent =
+        name.charAt(0).toUpperCase();
+      // Hide upgrade block for pro
+      if (document.getElementById('credits-badge').classList.contains('badge-pro')) {
+        document.getElementById('sidebar-upgrade-block').style.display = 'none';
+      }
+    });
+    observer.observe(emailEl, { childList: true, characterData: true, subtree: true });
+
+    // Today counter (localStorage)
+    const todayKey = 'tc_gen_' + new Date().toDateString();
+    document.getElementById('stat-today').textContent = localStorage.getItem(todayKey) || '0';
+
+    // Listen for generation success to increment today counter + stat-credits
+    const _origFetch = window.apiFetch;
+    // Hook into result section visibility to detect success
+    const resultObserver = new MutationObserver(() => {
+      const rs = document.getElementById('result-section');
+      if (!rs.classList.contains('hidden')) {
+        const count = parseInt(localStorage.getItem(todayKey) || '0') + 1;
+        localStorage.setItem(todayKey, count);
+        document.getElementById('stat-today').textContent = count;
+      }
+    });
+    resultObserver.observe(document.getElementById('result-section'), { attributes: true, attributeFilter: ['class'] });
+
+    // Mobile sidebar
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+      document.getElementById('sidebar').classList.toggle('open');
+    });
+
+    // Sync stat-credits with badge
+    const badgeObserver = new MutationObserver(() => {
+      const badge = document.getElementById('credits-badge');
+      const text = badge.textContent;
+      const match = text.match(/\d+/);
+      if (match) document.getElementById('stat-credits').textContent = match[0];
+      else if (text.includes('Unlimited')) document.getElementById('stat-credits').textContent = '∞';
+    });
+    badgeObserver.observe(document.getElementById('credits-badge'), { childList: true, characterData: true, subtree: true });
+  </script>
+</body>
+</html>
